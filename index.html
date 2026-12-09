@@ -5,113 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dokokichi｜プロダクト開発コミュニティ</title>
   <meta name="description" content="dokokichi は、Slack アプリ・Chrome 拡張・macOS アプリなどの小さなプロダクトを作って公開している開発コミュニティです。">
-  <style>
-    :root { --bg:#f5f5f3; --ink:#171923; --muted:#5b6472; --line:#d9d9d4; --card:#fff; --hero:#171923; --hero-ink:#fff; --accent:#171923; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#0e0f14; --ink:#ececec; --muted:#9aa3b0; --line:#262a33; --card:#161922; --hero:#000; --hero-ink:#fff; --accent:#fff; }
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--ink); line-height:1.85;
-           font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif; }
-    .serif { font-family:"Crimson Text",Georgia,"Times New Roman",serif; font-style:italic; letter-spacing:.06em; }
-    header.hero { background:var(--hero); color:var(--hero-ink); padding:88px 24px 80px; }
-    .wrap { width:min(880px,100%); margin:0 auto; }
-    .hero h1 { margin:0; font-size:clamp(44px,9vw,76px); line-height:1.1; font-weight:700; }
-    .hero p { margin:18px 0 0; max-width:34em; color:#c9ced6; font-size:15px; }
-    nav { display:flex; gap:22px; margin-top:36px; font-size:15px; }
-    nav a { color:#fff; text-decoration:none; border-bottom:1px solid #555; padding-bottom:2px; }
-    nav a:hover { border-color:#fff; }
-    section { padding:64px 24px 8px; }
-    h2 { margin:0 0 24px; font-size:30px; font-weight:700; }
-    p { margin:0 0 14px; }
-    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px; }
-    .card h3 { margin:0; font-size:19px; }
-    .card p { margin:0; font-size:14px; color:var(--muted); }
-    .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
-    .tags span { font-size:11px; padding:2px 9px; border:1px solid var(--line); border-radius:999px; color:var(--muted); }
-    .links { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; }
-    a { color:var(--accent); }
-    dl { display:grid; grid-template-columns:8em 1fr; gap:10px 16px; margin:0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; }
-    dt { color:var(--muted); font-size:14px; }
-    dd { margin:0; word-break:break-all; }
-    footer { padding:64px 24px 72px; color:var(--muted); font-size:12px; }
-    @media (max-width:480px) { dl { grid-template-columns:1fr; gap:2px; } dd { margin-bottom:10px; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Crimson+Text:ital,wght@1,700&family=Kiwi+Maru:wght@500&family=Lato&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="hero">
-    <div class="wrap">
-      <h1 class="serif">dokokichi</h1>
-      <p>プロダクトを100個つくるまで続ける、開発コミュニティ。エンジニア・デザイナー・マーケターが集まって、小さくても使われるものを作って公開しています。</p>
-      <nav><a href="#about">About</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section id="about">
-      <h2 class="serif">About/</h2>
-      <p>dokokichi は、企業ではなく、つくることが好きな人が集まる開発コミュニティです。Slack アプリ、Chrome 拡張、macOS アプリ、Atlassian Forge アプリなど、身近な「めんどう」を解決する小さなプロダクトを作り、YouTube や note で開発の過程を発信しています。</p>
-      <p>公開するプロダクトには、扱うデータとプライバシーポリシーを明記します。</p>
-    </section>
-
-    <section id="products">
-      <h2 class="serif">Products/</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>zen</h3>
-          <p>Slack 上で投げ銭ができるアプリ。コミュニティで善い行いをした人を見つけたら /zen で投稿し、みんなが zen を送れます。週末にはポイント上位者を発表します。</p>
-          <div class="links">
-            <a href="https://slack.com/apps/A06M1FDTTME-zen?tab=features">Slack App</a>
-            <a href="https://note.com/dokokichi/n/nec3caa298350">note</a>
-            <a href="https://github.com/nakayoshi-friends/zen">GitHub</a>
-          </div>
-          <div class="tags"><span>TypeScript</span><span>Firebase</span><span>Slack API</span></div>
-        </article>
-        <article class="card">
-          <h3>Sumuo</h3>
-          <p>物件サイトの情報をもとに「お得度」を予測し、ランキング表示するアプリ。開発中です。</p>
-          <div class="tags"><span>Next.js</span><span>Python</span></div>
-        </article>
-        <article class="card">
-          <h3>Gijiro</h3>
-          <p>Google Meet の字幕を書き出し、Notion に保存できる Chrome 拡張。</p>
-          <div class="links"><a href="https://github.com/KoshiOsaki/docs/blob/main/gijiro/privacy.md">プライバシーポリシー</a></div>
-          <div class="tags"><span>Chrome 拡張</span><span>React</span><span>TypeScript</span></div>
-        </article>
-        <article class="card">
-          <h3>KAIDO</h3>
-          <p>期限を怪獣との距離で見る macOS アプリ。</p>
-          <div class="links"><a href="https://koshiosaki.github.io/public-pages/kaido/index.html">詳細</a></div>
-          <div class="tags"><span>macOS</span></div>
-        </article>
-        <article class="card">
-          <h3>SEKIMU</h3>
-          <p>Confluence の文書ガバナンスを支える Atlassian Forge アプリ。</p>
-          <div class="links">
-            <a href="https://koshiosaki.github.io/public-pages/forge-apps/sekimu-documentation.html">ドキュメント</a>
-            <a href="https://koshiosaki.github.io/public-pages/forge-apps/sekimu-privacy.html">プライバシー</a>
-            <a href="https://koshiosaki.github.io/public-pages/forge-apps/sekimu-support.html">サポート</a>
-          </div>
-          <div class="tags"><span>Atlassian Forge</span></div>
-        </article>
+<body class="bg-bg-black text-text-black font-body leading-none">
+  <div class="min-h-dvh w-full flex flex-col items-center">
+    <header class="absolute z-20 w-full max-w-[480px] h-[70px] px-5 bg-bg-gray flex items-center justify-between">
+      <a href="index.html" class="font-barlow font-semibold text-[32px]">DOKOKICHI</a>
+      <button id="menu-open" aria-label="メニュー" class="p-2 rounded hover:bg-black/10">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+    </header>
+    <main class="relative mt-[70px] w-full max-w-[480px] min-h-[calc(100dvh-70px)] bg-bg-gray px-6 pt-[52px] pb-[60px]">
+      <div class="absolute top-[10px] md:top-[12px] left-6 bg-white rounded-t-lg px-6 py-2 flex items-center shadow-[2px_4px_4px_rgba(0,0,0,0.25)]">
+        <h1 class="font-barlow font-semibold text-[20px] tracking-[0.05em]">WORKS</h1>
       </div>
-    </section>
+      <div class="relative w-full bg-white flex flex-col rounded-[0_8px_8px_8px]">
+        <div class="absolute -top-9 right-5 bg-bg-darkgray rounded-t-lg px-3 py-[7px] flex gap-3">
+          <a href="https://note.com/dokokichi" target="_blank" rel="noopener" aria-label="note"><img src="img/note.svg" alt="" width="22" height="22"></a>
+          <a href="https://github.com/nakayoshi-friends" target="_blank" rel="noopener" aria-label="GitHub"><img src="img/github.svg" alt="" width="21" height="22"></a>
+          <a href="https://x.com/dokokichi_tube" target="_blank" rel="noopener" aria-label="X"><img src="img/x.svg" alt="" width="17" height="18" class="my-[2px]"></a>
+        </div>
+  <div class="px-7 py-9 flex flex-col gap-6">
+    <h2 class="font-crimson font-bold italic text-[28px] tracking-[2.4px] leading-none">Youtube/</h2>
+  <a href="https://www.youtube.com/@dokokichi" target="_blank" rel="noopener" class="relative flex items-center justify-center">
+    <img src="img/youtube-icon.svg" alt="" class="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <img src="img/dokokichi_youtube.png" alt="YouTube" width="500" height="300" class="object-contain w-full h-auto">
+  </a>
+  </div>
+  <div class="mx-7 border-t border-border-gray"></div>
+  <div class="px-7 py-9 flex flex-col gap-6">
+    <h2 class="font-crimson font-bold italic text-[28px] tracking-[2.4px] leading-none">Products/</h2>
+    <div class="flex flex-col gap-8">
+      <a href="https://slack.com/apps/A06M1FDTTME-zen?tab=features" target="_blank" rel="noopener" class="relative flex items-center justify-center group" aria-label="zen">
+        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+        <img src="img/zen_with_bg.png" alt="zen" width="500" height="300" class="object-contain w-full h-auto">
+      </a>
+      <p class="font-kiwi text-[14px] font-medium leading-[28px] -mt-4">Slack 上で投げ銭ができるアプリ。コミュニティで善い行いをした人を見つけたら /zen で投稿し、みんなが zen を送れます。
+        <a href="https://note.com/dokokichi/n/nec3caa298350" target="_blank" rel="noopener">note</a> / <a href="https://github.com/nakayoshi-friends/zen" target="_blank" rel="noopener">GitHub</a></p>
+      
+    <div class="bg-[#171923] text-white px-6 py-6 flex flex-col gap-3">
+      <h3 class="font-crimson font-bold italic text-[26px] tracking-[2px] leading-none">Sumuo</h3>
+      <p class="font-kiwi text-[13px] leading-[24px] text-white/80">物件サイトの情報をもとに「お得度」を予測し、ランキング表示するアプリ。開発中です。</p>
+      
+      <div class="flex flex-wrap gap-1.5"><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">Next.js</span><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">Python</span></div>
+    </div>
+      
+    <div class="bg-[#171923] text-white px-6 py-6 flex flex-col gap-3">
+      <h3 class="font-crimson font-bold italic text-[26px] tracking-[2px] leading-none">Gijiro</h3>
+      <p class="font-kiwi text-[13px] leading-[24px] text-white/80">Google Meet の字幕を書き出し、Notion に保存できる Chrome 拡張。</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-[13px] underline"><a href="https://github.com/KoshiOsaki/docs/blob/main/gijiro/privacy.md" target="_blank" rel="noopener">プライバシーポリシー</a></div>
+      <div class="flex flex-wrap gap-1.5"><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">Chrome 拡張</span><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">React</span><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">TypeScript</span></div>
+    </div>
+      
+    <div class="bg-[#171923] text-white px-6 py-6 flex flex-col gap-3">
+      <h3 class="font-crimson font-bold italic text-[26px] tracking-[2px] leading-none">KAIDO</h3>
+      <p class="font-kiwi text-[13px] leading-[24px] text-white/80">期限を怪獣との距離で見る macOS アプリ。</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-[13px] underline"><a href="https://koshiosaki.github.io/public-pages/kaido/index.html" target="_blank" rel="noopener">詳細</a></div>
+      <div class="flex flex-wrap gap-1.5"><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">macOS</span></div>
+    </div>
+      
+    <div class="bg-[#171923] text-white px-6 py-6 flex flex-col gap-3">
+      <h3 class="font-crimson font-bold italic text-[26px] tracking-[2px] leading-none">SEKIMU</h3>
+      <p class="font-kiwi text-[13px] leading-[24px] text-white/80">Confluence の文書ガバナンスを支える Atlassian Forge アプリ。</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-[13px] underline"><a href="https://koshiosaki.github.io/public-pages/forge-apps/sekimu-documentation.html" target="_blank" rel="noopener">ドキュメント</a><a href="https://koshiosaki.github.io/public-pages/forge-apps/sekimu-privacy.html" target="_blank" rel="noopener">プライバシー</a><a href="https://koshiosaki.github.io/public-pages/forge-apps/sekimu-support.html" target="_blank" rel="noopener">サポート</a></div>
+      <div class="flex flex-wrap gap-1.5"><span class="text-[11px] px-2.5 py-0.5 border border-white/40 rounded-full text-white/80">Atlassian Forge</span></div>
+    </div>
+    </div>
+  </div>
+      </div>
+    </main>
+  </div>
 
-    <section id="contact">
-      <h2 class="serif">Contact/</h2>
-      <dl>
-        <dt>運営者</dt><dd>Koshi Osaki</dd>
-        <dt>メール</dt><dd><a href="mailto:k.osaki@dokokichi.com">k.osaki@dokokichi.com</a></dd>
-        <dt>YouTube</dt><dd><a href="https://www.youtube.com/@dokokichi">youtube.com/@dokokichi</a></dd>
-        <dt>note</dt><dd><a href="https://note.com/dokokichi">note.com/dokokichi</a></dd>
-        <dt>X</dt><dd><a href="https://x.com/dokokichi_tube">@dokokichi_tube</a></dd>
-        <dt>GitHub</dt><dd><a href="https://github.com/nakayoshi-friends">nakayoshi-friends</a></dd>
-      </dl>
-    </section>
-  </main>
-
-  <footer><div class="wrap">© 2026 dokokichi</div></footer>
+  <div id="drawer" class="hidden fixed inset-0 z-50">
+    <div id="drawer-overlay" class="absolute inset-0 bg-black/40"></div>
+    <aside class="absolute right-0 top-0 h-full w-[320px] max-w-full bg-white px-8 py-12 shadow-xl">
+      <button id="menu-close" aria-label="閉じる" class="absolute top-3 right-3 p-2 rounded hover:bg-black/10 text-lg leading-none">✕</button>
+      <nav class="flex flex-col gap-4 mt-6">
+        <a href="index.html" class="font-barlow font-semibold tracking-[0.05em] text-[30px] leading-tight">WORKS</a>
+        <a href="about.html" class="font-barlow font-semibold tracking-[0.05em] text-[30px] leading-tight">ABOUT</a>
+        <a href="contact.html" class="font-barlow font-semibold tracking-[0.05em] text-[30px] leading-tight">CONTACT</a>
+      </nav>
+    </aside>
+  </div>
+  <script src="main.js"></script>
 </body>
 </html>
